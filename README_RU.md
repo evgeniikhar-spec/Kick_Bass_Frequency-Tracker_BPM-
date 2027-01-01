@@ -27,6 +27,9 @@
 
 ### 1. Системные компоненты (Windows)
 * **[VB-CABLE Virtual Audio Device](https://vb-audio.com)** — для передачи раздельного стереосигнала Kick (Left) и Bass (Right) из Ableton Live в скрипт.
+* **Агрегатор аудиоинтерфейсов (на выбор):**
+  * **[ASIO4ALL](https://asio4all.org)** (универсальный ASIO-драйвер, позволяющий объединить основную звуковую карту и `VB-Audio Virtual Cable`), **или**
+  * **[VoiceMeeter Banana](https://vb-audio.com)** (виртуальный микшер с несколькими ASIO-шинами).
 * **[loopMIDI](https://tobias-erichsen.de)** — создайте два виртуальных MIDI-порта:
   * `Ableton_Clock_Out` (для приёма MIDI Clock из Ableton)
   * `AI_Knob_In` (для отправки управляющих MIDI CC в Ableton)
@@ -37,13 +40,21 @@
 ```bash
 pip install numpy sounddevice mido python-rtmidi
 
+
+
 Настройка Ableton Live
 
 
-1. Маршрутизация аудио (VB-CABLE)
+1. Аудиодрайвер и маршрутизация через Return-дорожки (Settings → Audio)
 
-1. В настройках аудио или на отдельной Return/External Out шине направьте выход на CABLE Input (VB-Audio Virtual Cable).
-2. Панорамируйте сигнал Kick строго влево (L), а сигнал Bass строго вправо (R) на шине посыла в VB-CABLE.
+Так как обычный ASIO-драйвер звуковой карты не видит виртуальный кабель, в Ableton нужно использовать связку устройств:
+1. Выберите драйвер ASIO и устройство ASIO4ALL v2 (драйвер скачать в инете)в его панели включите основную звуковую карту на каналы 1/2 и VB-Audio Virtual Cable на каналы 3/4) либо VoiceMeeter Virtual ASIO (с маршрутизацией дополнительной шины на CABLE Input, это вариант если у вас старая звуковуха, может не рабоать с асио, там блльше дрочи с настройкой)).
+2. Откройте Output Config в настройках Audio Ableton Live и активируйте стереовыход 3/4 (ведущий в CABLE Input).
+3. Создайте в проекте две Return-дорожки (например, Return A для Kick и Return B для Bass):
+	• На обеих Return-дорожках в поле Audio To выберите Ext. Out → 3/4.
+	• На Return-дорожке Kick выкрутите панораму строго влево (50L).
+	• На Return-дорожке Bass выкрутите панораму строго вправо (50R).
+4. С дорожек бочки и баса отправьте посылы (Send A и Send B соответственно) на эти Return-шины (желательно в режиме Pre, чтобы уровень посыла не зависел от положения фейдеров в миксе).
 
 2. Настройка MIDI-портов (Settings → Link, Tempo & MIDI)
 
